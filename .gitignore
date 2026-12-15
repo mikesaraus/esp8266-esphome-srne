@@ -1,0 +1,6 @@
+# ESPHome
+.esphome/
+*.bin
+
+# Local secrets — never commit WiFi credentials
+secrets.yaml
