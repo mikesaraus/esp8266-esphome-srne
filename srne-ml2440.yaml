@@ -70,13 +70,15 @@ uart:
 modbus:
   id: mod
   uart_id: mod_uart
+  # Gap between requests. ESPHome's default (600ms) is gentle enough for the ML
+  # firmware, which dislikes rapid-fire requests; lower it only if needed.
+  # turnaround_time: 600ms
 
 modbus_controller:
   - id: srne
     address: ${modbus_address}
     modbus_id: mod
     update_interval: ${update_interval}
-    command_throttle: 100ms    # ML firmware dislikes rapid-fire requests
 
 # ===========================================================================
 # Sensors  (register_type: holding == Modbus function 0x03)
@@ -208,7 +210,6 @@ text_sensor:
     name: "Charging State"
     address: 0x0120
     register_type: holding
-    register_count: 1
     raw_encode: NONE
     lambda: |-
       uint8_t s = data[1];            // low byte of the register

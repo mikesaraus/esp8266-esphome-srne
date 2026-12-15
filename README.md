@@ -8,6 +8,13 @@ hosts its own web UI and (optionally) feeds **Home Assistant**.
 > community-sourced. **Verify every register against your unit** before relying
 > on it — see [`docs/register-map.md`](docs/register-map.md).
 
+## Status
+
+The config passes `esphome config` and compiles, but it has **not yet been
+flashed or tested against a real ML2440**. Treat the first run as a bring-up:
+confirm the port level, then check each reading against the controller's own
+screen (see [Verifying the readings](#verifying-the-readings)).
+
 ## What you get
 
 - Battery SOC / voltage / current, PV voltage / current / power, load, temps,
@@ -60,7 +67,11 @@ USB logging and flashing. 9600 baud is well within software-serial limits.
    cp secrets.yaml.example secrets.yaml
    # edit secrets.yaml with your WiFi details
    ```
-3. Plug the ESP8266 in via USB and flash:
+3. Validate the config (catches YAML/schema errors before you flash):
+   ```sh
+   esphome config srne-ml2440.yaml
+   ```
+4. Plug the ESP8266 in via USB and flash:
    ```sh
    esphome run srne-ml2440.yaml
    ```
@@ -74,6 +85,21 @@ USB logging and flashing. 9600 baud is well within software-serial limits.
   `http://<device-ip>/`. Every sensor updates live.
 - **Home Assistant:** the device is auto-discovered via the `api:` block. Remove
   that block from the YAML if you don't use HA.
+
+## Verifying the readings
+
+Open the web UI and compare each value with the controller's own display. To
+probe a register directly, see the `mbpoll` example in
+[`docs/register-map.md`](docs/register-map.md#verifying-a-register-quickly). A
+**Modbus exception 2** means the register doesn't exist on your firmware, so
+the map differs and you'll need to probe for the real addresses.
+
+Then tune the values most likely to be wrong:
+
+- **Generation Today (`0x0113`)**: the unit may be Wh or 0.001 kWh, depending on firmware.
+- **Temperatures (`0x0103`)**: one register holds two signed bytes (controller
+  high, battery low). Check that below-zero readings come out negative.
+- **Charging State (`0x0120`)**: check the labels against what the controller shows.
 
 ## Customising
 
@@ -90,6 +116,13 @@ USB logging and flashing. 9600 baud is well within software-serial limits.
 | `srne-ml2440.yaml` | ESPHome config (sensors, Modbus, web UI) |
 | `secrets.yaml.example` | Template for WiFi credentials (copy to `secrets.yaml`) |
 | `docs/register-map.md` | SRNE ML2440 / Renogy Rover Modbus register reference |
+
+## Known limitations
+
+- **One device only.** The ESP8266 has a single hardware UART and limited RAM.
+  To also read a second device (e.g. an inverter) or run a richer UI, move to
+  an **ESP32**.
+- **Read-only.** No Modbus writes are implemented.
 
 ## Safety & scope
 
