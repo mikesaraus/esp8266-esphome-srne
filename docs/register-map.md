@@ -12,18 +12,33 @@ community reverse-engineering, **not** an official SRNE document.
 
 | Setting | Value |
 |---|---|
-| Physical | RS232 **or** TTL on the RJ12 (6P6C) port — **measure before wiring** |
+| Physical | **RS232** on the RJ12 (6P6C) port, needs a MAX3232 for 3.3 V logic |
 | Baud | 9600 |
 | Framing | 8 data bits, no parity, 1 stop bit (8N1) |
 | Slave address | `1` (default); some units `255` / `0xFF` |
 | Read function | `0x03` (read holding registers) |
 | Write function | `0x06` (write single register) |
 
-**Measure the port first:** probe the controller's TX pin to GND with the unit
-powered.
-- Idles around **+3.3 V / +5 V**, swings toward 0 V → **TTL**, wire direct
-  (3.3 V only — never feed 5 V into an ESP8266 pin).
-- Idles **negative** (e.g. −5 to −12 V) → **RS232**, insert a **MAX3232**.
+### Port pinout (RJ12 6P6C)
+
+From SRNE's ML2420/2430/2440 user manual:
+
+| Pin | Signal |
+|---|---|
+| 1 | TX, controller transmits |
+| 2 | RX, controller receives |
+| 3 | GND (power / signal) |
+| 4 | GND (power / signal) |
+| 5 | Power + |
+| 6 | Power + |
+
+TX/RX are from the controller's side: its TX goes to your adapter's RX. Pins
+5/6 carry power, not data. Leave them unconnected.
+
+**Confirm on your unit before wiring:** with the controller powered, measure
+each wire against pin 3. TX (pin 1) should idle **negative** (about −5 to −9 V),
+which confirms RS232 levels. Pin order flips on many flat cords, so identify
+wires by voltage, not colour. See the README for MAX3232 wiring.
 
 ## Real-time telemetry (function 0x03)
 
@@ -109,3 +124,10 @@ mbpoll -m rtu -a 1 -b 9600 -P none -t 4 -r 256 -c 10 /dev/ttyUSB0
 If a read returns **Modbus exception 2 (illegal data address)**, that register
 doesn't exist on your firmware — the map differs and you'll need to probe for
 the real addresses.
+
+## Sources
+
+- SRNE ML2420/ML2430/ML2440 user manual (port pinout, RS232):
+  https://www.srnesolar.com/userfiles/files/2023/07/18/SR-ML24203040%20&%20ML2420-RS485_User%20Manual_V1.06.pdf
+- Renogy Rover compatible reader listing ML2430/ML2440 over RS232 Modbus RTU:
+  https://github.com/logreposit/renogy-rover-reader-service

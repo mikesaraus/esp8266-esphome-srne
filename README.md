@@ -10,10 +10,12 @@ hosts its own web UI and (optionally) feeds **Home Assistant**.
 
 ## Status
 
-The config passes `esphome config` and compiles, but it has **not yet been
-flashed or tested against a real ML2440**. Treat the first run as a bring-up:
-confirm the port level, then check each reading against the controller's own
-screen (see [Verifying the readings](#verifying-the-readings)).
+The firmware is flashed and running (WiFi, web UI and OTA work), but it has
+**not yet been connected to a real ML2440**, so no register has been checked
+against real data. Treat the first hookup as a bring-up: identify the cable's
+wires (see [Identify the wires first](#identify-the-wires-first--do-not-skip-this)),
+then check each reading against the controller's own screen (see
+[Verifying the readings](#verifying-the-readings)).
 
 ## What you get
 
@@ -27,27 +29,53 @@ screen (see [Verifying the readings](#verifying-the-readings)).
 | Item | Notes |
 |---|---|
 | ESP8266 board | NodeMCU v2 or Wemos D1 mini (default config targets `nodemcuv2`) |
-| SRNE ML2440 | RJ12 (6P6C) comms port |
-| Level shifter | **MAX3232** *if* the port is RS232 level; nothing if it's 3.3 V TTL |
-| Jumper wires | 3 signals: ESP TX → ctrl RX, ctrl TX → ESP RX, common GND |
+| SRNE ML2440 | **RS232** comms port, RJ12 (6P6C) jack |
+| RS232 converter | **MAX3232** "RS232 to TTL" module, the small kind with a 4-pin TTL header (VCC, GND, TXD, RXD) |
+| Cable | **RJ12 6P6C** (all 6 wires), or an RJ12 breakout board with screw terminals |
+| Jumper wires | Dupont wires between the MAX3232 and the ESP |
 
-### ⚠️ Check the port level first — do not skip this
+### The SRNE comms port (RS232)
 
-The ML2440's RJ12 port may be **RS232** or **TTL**. Wiring RS232 voltages
-straight into an ESP8266 GPIO can destroy the pin. With the controller powered,
-measure its TX pin to GND:
+The ML2440's comms port is **RS232**, per SRNE's ML2420/2430/2440 manual. Its
+voltages swing negative, which destroys an ESP8266 GPIO if wired direct, so a
+**MAX3232 is required**.
 
-- **Idles ~+3.3/+5 V, dips to 0 V** → TTL → wire direct (ESP8266 is **3.3 V**;
-  never apply 5 V to a GPIO).
-- **Idles negative (−5…−12 V)** → RS232 → put a **MAX3232** in between.
+| RJ12 pin | Signal |
+|---|---|
+| 1 | **TX**, data out of the controller |
+| 2 | **RX**, data into the controller |
+| 3, 4 | **GND** |
+| 5, 6 | **Power +**. Never connect these to the ESP or MAX3232. |
+
+> **Phone cords won't work.** Landline cords (e.g. PLDT) use the same plug but
+> are usually 6P2C or 6P4C: they only carry the middle pins (3/4, ground here)
+> and leave out pins 1 and 2. Count the gold contacts in the plug; you need 6.
+> Also, flat cords with a plug on each end are usually reversed (pin 1 ↔ pin 6
+> at the far end), so don't trust the colours. Identify the wires as below.
+
+### Identify the wires first — do not skip this
+
+Pin numbering depends on which way you hold the plug, and cords may be reversed,
+so check each wire with a multimeter before wiring. Power the controller and
+measure each wire against GND (pin 3):
+
+- **TX (pin 1)** idles **negative**, about −5 to −9 V. This confirms RS232.
+- **Pins 5/6** read a steady **positive** voltage. Label them and leave them free.
+- **GND (pins 3/4)** read 0 V against each other.
 
 ### Wiring (software UART, default)
 
-| SRNE ML2440 | → | ESP8266 (NodeMCU/D1 mini) |
-|---|---|---|
-| Comms **RX** | ← | **D2 / GPIO4** (ESP TX) |
-| Comms **TX** | → | **D1 / GPIO5** (ESP RX) |
-| **GND** | — | **GND** (common) |
+```
+SRNE RJ12             MAX3232 module              ESP8266 (NodeMCU/D1 mini)
+pin 1 (TX)  ──────►  RS232 RX in │ TTL RXD out ──► D1 / GPIO5 (ESP RX)
+pin 2 (RX)  ◄──────  RS232 TX out│ TTL TXD in  ◄── D2 / GPIO4 (ESP TX)
+pin 3 (GND) ───────  GND ────────┴────────────────  GND
+                     VCC ◄────────────────────────  3V3
+```
+
+Power the MAX3232 from the ESP's **3.3 V** pin, not 5 V, so its TTL outputs stay
+at 3.3 V (safe for the ESP). The ESP itself stays on USB power. Module pin labels
+vary; if no data arrives, swap the two TTL wires at the ESP.
 
 The config uses a **software UART** on D1/D2 so the hardware UART stays free for
 USB logging and flashing. 9600 baud is well within software-serial limits.

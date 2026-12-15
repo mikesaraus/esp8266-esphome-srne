@@ -55,8 +55,9 @@ ota:
 # ---------------------------------------------------------------------------
 # Software UART on D2 (GPIO4, TX) and D1 (GPIO5, RX) so USB/logging stays free.
 # 9600 baud is well within software-serial limits on the ESP8266.
-# Wiring: controller RX <- ESP TX (GPIO4), controller TX -> ESP RX (GPIO5), GND
-# common. Add a MAX3232 if the ML2440 port is RS232 level (see README).
+# Wiring: the ML2440 port is RS232, so a MAX3232 (powered from 3V3) is REQUIRED
+# in between: controller TX -> MAX3232 -> ESP RX (GPIO5), ESP TX (GPIO4) ->
+# MAX3232 -> controller RX, GND common. See README for the RJ12 pinout.
 # ===========================================================================
 uart:
   id: mod_uart
