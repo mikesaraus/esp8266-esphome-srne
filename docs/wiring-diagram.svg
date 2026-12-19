@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1120" viewBox="0 0 1200 1120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Wiring: SRNE ML2440 RJ12 to DB9 breakout to MAX3232 (DB9) to NodeMCU V3 ESP8266</title>
+<style>
+ .h1{font-size:24px;font-weight:700;fill:#111827}
+ .sub{font-size:14px;fill:#4b5563}
+ .part{font-size:15px;font-weight:700;fill:#111827}
+ .partsub{font-size:12px;fill:#4b5563}
+ .silk{font-size:7.5px;font-weight:700;fill:#f9fafb}
+ .silkd{font-size:7.5px;font-weight:700;fill:#111827}
+ .lbl{font-size:12.5px;font-weight:700}
+ .li{font-size:13px;fill:#1f2937}
+ .lim{font-size:12px;fill:#6b7280}
+ .warn{font-size:12.5px;font-weight:700;fill:#b91c1c}
+ .sect{font-size:16px;font-weight:700;fill:#111827}
+</style>
+<rect width="1200" height="1120" fill="#ffffff"/>
+<text x="40.0" y="44.0" class="h1" text-anchor="start" >Wiring: SRNE ML2440 → DB9 breakout → MAX3232 → ESP8266</text>
+<text x="40.0" y="68.0" class="sub" text-anchor="start" >Modbus RTU over RS232, 9600 8N1 · software UART on D1/D2 · matches srne-ml2440.yaml</text>
+<line x1="1100" y1="52" x2="1160.0" y2="52" stroke="#111827" stroke-width="2"/>
+<line x1="1100" y1="47" x2="1100" y2="57" stroke="#111827" stroke-width="2"/><line x1="1160.0" y1="47" x2="1160.0" y2="57" stroke="#111827" stroke-width="2"/>
+<text x="1130.0" y="42.0" class="lim" text-anchor="middle" >10 mm</text>
+<text x="1160.0" y="74.0" class="lim" text-anchor="end" >parts drawn to scale</text>
+<rect x="70" y="271.1" width="120.0" height="57.9" rx="5" fill="#e5e7eb" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="74" y1="284.7" x2="98.0" y2="284.7" stroke="#d4a017" stroke-width="2.6"/>
+<line x1="74" y1="290.8" x2="98.0" y2="290.8" stroke="#d4a017" stroke-width="2.6"/>
+<line x1="74" y1="296.9" x2="98.0" y2="296.9" stroke="#d4a017" stroke-width="2.6"/>
+<line x1="74" y1="303.1" x2="98.0" y2="303.1" stroke="#d4a017" stroke-width="2.6"/>
+<line x1="74" y1="309.2" x2="98.0" y2="309.2" stroke="#d4a017" stroke-width="2.6"/>
+<line x1="74" y1="315.3" x2="98.0" y2="315.3" stroke="#d4a017" stroke-width="2.6"/>
+<rect x="190.0" y="280.2" width="36.0" height="39.6" fill="#d1d5db" stroke="#9ca3af"/>
+<text x="130.0" y="259.1" class="lbl" text-anchor="middle" fill="#111827">RJ12 6P6C plug</text>
+<text x="64.0" y="304.0" class="lim" text-anchor="end" >◀</text>
+<text x="40.0" y="351.0" class="lim" text-anchor="start" >to ML2440 COM port</text>
+<path d="M226.0 285.0 C244.0 285.0 238.0 238.0 256.0 238.0" fill="none" stroke="#d97706" stroke-width="3.2"/>
+<text x="256.0" y="233.0" class="lim" text-anchor="start" font-weight="700">1</text>
+<path d="M226.0 291.0 C244.0 291.0 238.0 263.0 256.0 263.0" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+<text x="256.0" y="258.0" class="lim" text-anchor="start" font-weight="700">2</text>
+<path d="M226.0 297.0 C244.0 297.0 238.0 288.0 256.0 288.0" fill="none" stroke="#111827" stroke-width="3.2"/>
+<text x="256.0" y="283.0" class="lim" text-anchor="start" font-weight="700">3</text>
+<path d="M226.0 303.0 C244.0 303.0 238.0 313.0 256.0 313.0" fill="none" stroke="#9ca3af" stroke-width="3.2"/>
+<text x="258.0" y="308.0" class="lim" text-anchor="start" font-weight="700">4</text>
+<path d="M226.0 309.0 C244.0 309.0 238.0 338.0 256.0 338.0" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="5 3"/>
+<text x="258.0" y="333.0" class="lim" text-anchor="start" font-weight="700">5</text>
+<path d="M226.0 315.0 C244.0 315.0 238.0 363.0 256.0 363.0" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="5 3"/>
+<text x="258.0" y="358.0" class="lim" text-anchor="start" font-weight="700">6</text>
+<rect x="256.0" y="309" width="16" height="8" rx="2" fill="#374151"/>
+<rect x="256.0" y="334" width="16" height="8" rx="2" fill="#374151"/>
+<rect x="256.0" y="359" width="16" height="8" rx="2" fill="#374151"/>
+<text x="40.0" y="381.0" class="warn" text-anchor="start" >Wires 5 + 6 = Power +</text>
+<text x="40.0" y="397.0" class="warn" text-anchor="start" >DO NOT CONNECT: tape the ends</text>
+<text x="40.0" y="417.0" class="lim" text-anchor="start" >Wire 4 = spare GND: tape it</text>
+<text x="40.0" y="433.0" class="lim" text-anchor="start" >Pin numbers: identify with a meter (README)</text>
+<rect x="350" y="150.0" width="180.0" height="300.0" rx="6" fill="#166534" stroke="#14532d" stroke-width="2"/>
+<circle cx="360" cy="160.0" r="5" fill="#ffffff" stroke="#14532d"/>
+<circle cx="520.0" cy="160.0" r="5" fill="#ffffff" stroke="#14532d"/>
+<circle cx="360" cy="440.0" r="5" fill="#ffffff" stroke="#14532d"/>
+<circle cx="520.0" cy="440.0" r="5" fill="#ffffff" stroke="#14532d"/>
+<rect x="350" y="165.0" width="48.0" height="270.0" fill="#15803d" stroke="#14532d"/>
+<circle cx="378.0" cy="180.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="180.0" x2="384.0" y2="180.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="175.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="184.0" class="silk" text-anchor="start" font-size="11px">1</text>
+<circle cx="378.0" cy="210.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="210.0" x2="384.0" y2="210.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="205.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="214.0" class="silk" text-anchor="start" font-size="11px" fill="#fde68a">2</text>
+<circle cx="378.0" cy="240.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="240.0" x2="384.0" y2="240.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="235.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="244.0" class="silk" text-anchor="start" font-size="11px" fill="#fde68a">3</text>
+<circle cx="378.0" cy="270.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="270.0" x2="384.0" y2="270.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="265.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="274.0" class="silk" text-anchor="start" font-size="11px">4</text>
+<circle cx="378.0" cy="300.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="300.0" x2="384.0" y2="300.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="295.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="304.0" class="silk" text-anchor="start" font-size="11px" fill="#fde68a">5</text>
+<circle cx="378.0" cy="330.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="330.0" x2="384.0" y2="330.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="325.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="334.0" class="silk" text-anchor="start" font-size="11px">6</text>
+<circle cx="378.0" cy="360.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="360.0" x2="384.0" y2="360.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="355.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="364.0" class="silk" text-anchor="start" font-size="11px">7</text>
+<circle cx="378.0" cy="390.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="390.0" x2="384.0" y2="390.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="385.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="394.0" class="silk" text-anchor="start" font-size="11px">8</text>
+<circle cx="378.0" cy="420.0" r="9" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="372.0" y1="420.0" x2="384.0" y2="420.0" stroke="#4b5563" stroke-width="2"/>
+<rect x="347" y="415.0" width="7" height="10" fill="#0f3d1e"/>
+<text x="406.0" y="424.0" class="silk" text-anchor="start" font-size="11px">9</text>
+<rect x="470.0" y="207.6" width="60.0" height="184.8" fill="#9ca3af" stroke="#4b5563" stroke-width="1.5"/>
+<rect x="530.0" y="249.0" width="36.0" height="102.0" rx="3" fill="#cbd5e1" stroke="#4b5563" stroke-width="1.5"/>
+<rect x="530.0" y="216.0" width="12" height="18" rx="2" fill="#94a3b8" stroke="#475569"/>
+<rect x="530.0" y="366.0" width="12" height="18" rx="2" fill="#94a3b8" stroke="#475569"/>
+<text x="500.0" y="304.0" class="silkd" text-anchor="middle" font-size="10px" transform="rotate(-90 500.0 300)">DB9</text>
+<text x="440.0" y="124.0" class="part" text-anchor="middle" >DB9 male breakout</text>
+<text x="440.0" y="140.0" class="partsub" text-anchor="middle" >screw terminals 1–9</text>
+<path d="M256.0 238 C296.0 238 305 240.0 352 240.0" fill="none" stroke="#d97706" stroke-width="3.2"/>
+<path d="M256.0 263 C296.0 263 305 210.0 352 210.0" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+<path d="M256.0 288 C296.0 288 305 300.0 352 300.0" fill="none" stroke="#111827" stroke-width="3.2"/>
+<line x1="572.0" y1="300" x2="598.0" y2="300" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="598.0,300 590.0,295 590.0,305" fill="#6b7280"/>
+<text x="585.0" y="238.0" class="lim" text-anchor="middle" >plugs</text>
+<text x="585.0" y="252.0" class="lim" text-anchor="middle" >into</text>
+<rect x="640" y="207.0" width="204.0" height="186.0" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+<rect x="640" y="207.6" width="60.0" height="184.8" fill="#9ca3af" stroke="#4b5563" stroke-width="1.5"/>
+<rect x="604.0" y="250.8" width="36.0" height="98.4" rx="3" fill="#cbd5e1" stroke="#4b5563" stroke-width="1.5"/>
+<rect x="628" y="216.0" width="12" height="18" rx="2" fill="#94a3b8" stroke="#475569"/>
+<rect x="628" y="366.0" width="12" height="18" rx="2" fill="#94a3b8" stroke="#475569"/>
+<text x="670.0" y="304.0" class="silkd" text-anchor="middle" font-size="10px" transform="rotate(-90 670.0 300)">DB9</text>
+<rect x="724.0" y="282" width="60" height="36" rx="2" fill="#111827"/>
+<rect x="728.0" y="277" width="3" height="5" fill="#d1d5db"/><rect x="728.0" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="735.4" y="277" width="3" height="5" fill="#d1d5db"/><rect x="735.4" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="742.8" y="277" width="3" height="5" fill="#d1d5db"/><rect x="742.8" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="750.2" y="277" width="3" height="5" fill="#d1d5db"/><rect x="750.2" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="757.6" y="277" width="3" height="5" fill="#d1d5db"/><rect x="757.6" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="765.0" y="277" width="3" height="5" fill="#d1d5db"/><rect x="765.0" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="772.4" y="277" width="3" height="5" fill="#d1d5db"/><rect x="772.4" y="318" width="3" height="5" fill="#d1d5db"/>
+<rect x="779.8" y="277" width="3" height="5" fill="#d1d5db"/><rect x="779.8" y="318" width="3" height="5" fill="#d1d5db"/>
+<text x="754.0" y="304.0" class="silk" text-anchor="middle" font-size="9px">MAX3232</text>
+<rect x="724.0" y="248" width="19" height="10" rx="1" fill="#a16207"/><rect x="724.0" y="248" width="4" height="10" fill="#d1d5db"/><rect x="739.0" y="248" width="4" height="10" fill="#d1d5db"/>
+<rect x="764.0" y="248" width="19" height="10" rx="1" fill="#a16207"/><rect x="764.0" y="248" width="4" height="10" fill="#d1d5db"/><rect x="779.0" y="248" width="4" height="10" fill="#d1d5db"/>
+<rect x="724.0" y="338" width="19" height="10" rx="1" fill="#a16207"/><rect x="724.0" y="338" width="4" height="10" fill="#d1d5db"/><rect x="739.0" y="338" width="4" height="10" fill="#d1d5db"/>
+<rect x="764.0" y="338" width="19" height="10" rx="1" fill="#a16207"/><rect x="764.0" y="338" width="4" height="10" fill="#d1d5db"/><rect x="779.0" y="338" width="4" height="10" fill="#d1d5db"/>
+<rect x="806.0" y="219.0" width="10" height="6" fill="#ef4444"/>
+<text x="811.0" y="235.0" class="silk" text-anchor="middle" >PWR</text>
+<rect x="824.4" y="269.5" width="15.2" height="61.0" fill="#111827"/>
+<rect x="830.0" y="275.1" width="4" height="4" fill="#d4a017"/>
+<text x="820.0" y="280.1" class="silk" text-anchor="end" >GND</text>
+<rect x="830.0" y="290.4" width="4" height="4" fill="#d4a017"/>
+<text x="820.0" y="295.4" class="silk" text-anchor="end" >TXD</text>
+<rect x="830.0" y="305.6" width="4" height="4" fill="#d4a017"/>
+<text x="820.0" y="310.6" class="silk" text-anchor="end" >RXD</text>
+<rect x="830.0" y="320.9" width="4" height="4" fill="#d4a017"/>
+<text x="820.0" y="325.9" class="silk" text-anchor="end" >VCC</text>
+<text x="742.0" y="181.0" class="part" text-anchor="middle" >MAX3232 module</text>
+<text x="742.0" y="197.0" class="partsub" text-anchor="middle" >RS232 ↔ TTL, DB9 female</text>
+<rect x="450" y="442" width="270" height="170" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="464.0" y="462.0" class="lbl" text-anchor="start" fill="#111827">MAX3232's DB9 socket, front view</text>
+<path d="M511.6 488 L658.4 488 L643.5 559.1 L526.5 559.1 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="535.1" cy="510.8" r="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+<text x="535.1" y="514.8" class="silk" text-anchor="middle" font-size="11px">5</text>
+<circle cx="560.1" cy="510.8" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="560.1" y="514.8" class="silkd" text-anchor="middle" font-size="11px">4</text>
+<circle cx="585.0" cy="510.8" r="10" fill="#d97706" stroke="#334155" stroke-width="1.5"/>
+<text x="585.0" y="514.8" class="silk" text-anchor="middle" font-size="11px">3</text>
+<circle cx="609.9" cy="510.8" r="10" fill="#2563eb" stroke="#334155" stroke-width="1.5"/>
+<text x="609.9" y="514.8" class="silk" text-anchor="middle" font-size="11px">2</text>
+<circle cx="634.9" cy="510.8" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="634.9" y="514.8" class="silkd" text-anchor="middle" font-size="11px">1</text>
+<circle cx="547.6" cy="536.3" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="547.6" y="540.3" class="silkd" text-anchor="middle" font-size="11px">9</text>
+<circle cx="572.5" cy="536.3" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="572.5" y="540.3" class="silkd" text-anchor="middle" font-size="11px">8</text>
+<circle cx="597.5" cy="536.3" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="597.5" y="540.3" class="silkd" text-anchor="middle" font-size="11px">7</text>
+<circle cx="622.4" cy="536.3" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="622.4" y="540.3" class="silkd" text-anchor="middle" font-size="11px">6</text>
+<text x="464" y="582" class="lim"><tspan fill="#d97706">●</tspan> 3 = RS232 in   <tspan fill="#2563eb">●</tspan> 2 = RS232 out   <tspan fill="#111827">●</tspan> 5 = GND</text>
+<text x="464.0" y="598.0" class="lim" text-anchor="start" >pin 1 is top right; numbers are moulded on it</text>
+<rect x="770" y="590" width="348.0" height="186.0" rx="7" fill="#1f2937" stroke="#030712" stroke-width="2"/>
+<circle cx="779" cy="599" r="5" fill="#ffffff" stroke="#030712"/>
+<circle cx="1109.0" cy="599" r="5" fill="#ffffff" stroke="#030712"/>
+<circle cx="779" cy="767.0" r="5" fill="#ffffff" stroke="#030712"/>
+<circle cx="1109.0" cy="767.0" r="5" fill="#ffffff" stroke="#030712"/>
+<rect x="776.0" y="635.0" width="144.0" height="96.0" fill="#111827" stroke="#374151"/>
+<polyline points="782.0,645.0 804.0,653.0 782.0,661.0 804.0,669.0 782.0,677.0 804.0,685.0 782.0,693.0 804.0,701.0 782.0,709.0 804.0,717.0" fill="none" stroke="#d4a017" stroke-width="2"/>
+<rect x="818.0" y="642.2" width="96.0" height="81.6" rx="2" fill="#d1d5db" stroke="#6b7280"/>
+<text x="866.0" y="677.0" class="silkd" text-anchor="middle" font-size="11px">ESP-12E</text>
+<text x="866.0" y="692.0" class="silkd" text-anchor="middle" font-size="8px">ESP8266MOD</text>
+<rect x="992.0" y="671.0" width="60.0" height="24.0" fill="#111827" stroke="#4b5563"/>
+<text x="1022.0" y="686.0" class="silk" text-anchor="middle" >CH340G</text>
+<rect x="944.0" y="713.0" width="39.0" height="21.0" fill="#111827" stroke="#4b5563"/>
+<rect x="1064.0" y="623.0" width="27.0" height="21.0" fill="#e5e7eb" stroke="#6b7280"/><circle cx="1077.5" cy="633.5" r="5" fill="#111827"/>
+<rect x="1064.0" y="722.0" width="27.0" height="21.0" fill="#e5e7eb" stroke="#6b7280"/><circle cx="1077.5" cy="732.5" r="5" fill="#111827"/>
+<rect x="1094.0" y="660.2" width="33.599999999999994" height="45.6" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+<text x="1022.0" y="659.0" class="silk" text-anchor="middle" font-size="9px">NodeMCU V3</text>
+<rect x="830.0" y="593.2" width="12" height="12" fill="#030712"/><rect x="834.0" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="836.0" y="614.2" class="silk" text-anchor="middle" >D0</text>
+<rect x="830.0" y="760.8" width="12" height="12" fill="#030712"/><rect x="834.0" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="836.0" y="757.8" class="silk" text-anchor="middle" >A0</text>
+<rect x="845.2" y="593.2" width="12" height="12" fill="#030712"/><rect x="849.2" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="851.2" y="614.2" class="silk" text-anchor="middle" fill="#d97706" font-size="9px">D1</text>
+<rect x="845.2" y="760.8" width="12" height="12" fill="#030712"/><rect x="849.2" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="851.2" y="757.8" class="silk" text-anchor="middle" >G</text>
+<rect x="860.5" y="593.2" width="12" height="12" fill="#030712"/><rect x="864.5" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="866.5" y="614.2" class="silk" text-anchor="middle" fill="#2563eb" font-size="9px">D2</text>
+<rect x="860.5" y="760.8" width="12" height="12" fill="#030712"/><rect x="864.5" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="866.5" y="757.8" class="silk" text-anchor="middle" >VU</text>
+<rect x="875.7" y="593.2" width="12" height="12" fill="#030712"/><rect x="879.7" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="881.7" y="614.2" class="silk" text-anchor="middle" >D3</text>
+<rect x="875.7" y="760.8" width="12" height="12" fill="#030712"/><rect x="879.7" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="881.7" y="757.8" class="silk" text-anchor="middle" >S3</text>
+<rect x="891.0" y="593.2" width="12" height="12" fill="#030712"/><rect x="895.0" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="897.0" y="614.2" class="silk" text-anchor="middle" >D4</text>
+<rect x="891.0" y="760.8" width="12" height="12" fill="#030712"/><rect x="895.0" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="897.0" y="757.8" class="silk" text-anchor="middle" >S2</text>
+<rect x="906.2" y="593.2" width="12" height="12" fill="#030712"/><rect x="910.2" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="912.2" y="614.2" class="silk" text-anchor="middle" fill="#dc2626" font-size="9px">3V</text>
+<rect x="906.2" y="760.8" width="12" height="12" fill="#030712"/><rect x="910.2" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="912.2" y="757.8" class="silk" text-anchor="middle" >S1</text>
+<rect x="921.4" y="593.2" width="12" height="12" fill="#030712"/><rect x="925.4" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="927.4" y="614.2" class="silk" text-anchor="middle" font-size="9px">G</text>
+<rect x="921.4" y="760.8" width="12" height="12" fill="#030712"/><rect x="925.4" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="927.4" y="757.8" class="silk" text-anchor="middle" >SC</text>
+<rect x="936.7" y="593.2" width="12" height="12" fill="#030712"/><rect x="940.7" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="942.7" y="614.2" class="silk" text-anchor="middle" >D5</text>
+<rect x="936.7" y="760.8" width="12" height="12" fill="#030712"/><rect x="940.7" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="942.7" y="757.8" class="silk" text-anchor="middle" >SO</text>
+<rect x="951.9" y="593.2" width="12" height="12" fill="#030712"/><rect x="955.9" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="957.9" y="614.2" class="silk" text-anchor="middle" >D6</text>
+<rect x="951.9" y="760.8" width="12" height="12" fill="#030712"/><rect x="955.9" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="957.9" y="757.8" class="silk" text-anchor="middle" >SK</text>
+<rect x="967.2" y="593.2" width="12" height="12" fill="#030712"/><rect x="971.2" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="973.2" y="614.2" class="silk" text-anchor="middle" >D7</text>
+<rect x="967.2" y="760.8" width="12" height="12" fill="#030712"/><rect x="971.2" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="973.2" y="757.8" class="silk" text-anchor="middle" >G</text>
+<rect x="982.4" y="593.2" width="12" height="12" fill="#030712"/><rect x="986.4" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="988.4" y="614.2" class="silk" text-anchor="middle" >D8</text>
+<rect x="982.4" y="760.8" width="12" height="12" fill="#030712"/><rect x="986.4" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="988.4" y="757.8" class="silk" text-anchor="middle" >3V</text>
+<rect x="997.6" y="593.2" width="12" height="12" fill="#030712"/><rect x="1001.6" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="1003.6" y="614.2" class="silk" text-anchor="middle" >RX</text>
+<rect x="997.6" y="760.8" width="12" height="12" fill="#030712"/><rect x="1001.6" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="1003.6" y="757.8" class="silk" text-anchor="middle" >EN</text>
+<rect x="1012.9" y="593.2" width="12" height="12" fill="#030712"/><rect x="1016.9" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="1018.9" y="614.2" class="silk" text-anchor="middle" >TX</text>
+<rect x="1012.9" y="760.8" width="12" height="12" fill="#030712"/><rect x="1016.9" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="1018.9" y="757.8" class="silk" text-anchor="middle" >RST</text>
+<rect x="1028.1" y="593.2" width="12" height="12" fill="#030712"/><rect x="1032.1" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="1034.1" y="614.2" class="silk" text-anchor="middle" >G</text>
+<rect x="1028.1" y="760.8" width="12" height="12" fill="#030712"/><rect x="1032.1" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="1034.1" y="757.8" class="silk" text-anchor="middle" >G</text>
+<rect x="1043.4" y="593.2" width="12" height="12" fill="#030712"/><rect x="1047.4" y="597.2" width="4" height="4" fill="#d4a017"/>
+<text x="1049.4" y="614.2" class="silk" text-anchor="middle" >3V</text>
+<rect x="1043.4" y="760.8" width="12" height="12" fill="#030712"/><rect x="1047.4" y="764.8" width="4" height="4" fill="#d4a017"/>
+<text x="1049.4" y="757.8" class="silk" text-anchor="middle" >VIN</text>
+<text x="944.0" y="802.0" class="part" text-anchor="middle" >ESP8266 · NodeMCU V3 (CH340)</text>
+<text x="944.0" y="819.0" class="partsub" text-anchor="middle" >micro-USB → Mac for flashing, or a 5 V USB adapter</text>
+<circle cx="851.2" cy="599.2" r="9" fill="none" stroke="#d97706" stroke-width="2"/>
+<circle cx="866.5" cy="599.2" r="9" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="912.2" cy="599.2" r="9" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="927.4" cy="599.2" r="9" fill="none" stroke="#f9fafb" stroke-width="2"/>
+<path d="M832.0 292.4 C896.0 292.4 851.2 449.2 851.2 591.2" fill="none" stroke="#d97706" stroke-width="3.2"/>
+<rect x="846.2" y="587.2" width="10" height="10" fill="#111827" stroke="#d97706" stroke-width="1.5"/>
+<rect x="827.0" y="287.4" width="10" height="10" fill="#111827" stroke="#d97706" stroke-width="1.5"/>
+<path d="M832.0 307.6 C914.0 307.6 866.5 449.2 866.5 591.2" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+<rect x="861.5" y="587.2" width="10" height="10" fill="#111827" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="827.0" y="302.6" width="10" height="10" fill="#111827" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M832.0 322.9 C932.0 322.9 912.2 449.2 912.2 591.2" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+<rect x="907.2" y="587.2" width="10" height="10" fill="#111827" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="827.0" y="317.9" width="10" height="10" fill="#111827" stroke="#dc2626" stroke-width="1.5"/>
+<path d="M832.0 277.1 C950.0 277.1 927.4 449.2 927.4 591.2" fill="none" stroke="#111827" stroke-width="3.2"/>
+<rect x="922.4" y="587.2" width="10" height="10" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+<rect x="827.0" y="272.1" width="10" height="10" fill="#111827" stroke="#f9fafb" stroke-width="1.5"/>
+<rect x="973" y="416" width="203" height="118" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="985.0" y="434.0" class="lbl" text-anchor="start" fill="#111827">MAX3232 → ESP pin</text>
+<line x1="985" y1="452" x2="1003" y2="452" stroke="#d97706" stroke-width="4"/>
+<text x="1011.0" y="456.0" class="li" text-anchor="start" >TXD → D1 (GPIO5)</text>
+<line x1="985" y1="473" x2="1003" y2="473" stroke="#2563eb" stroke-width="4"/>
+<text x="1011.0" y="477.0" class="li" text-anchor="start" >RXD → D2 (GPIO4)</text>
+<line x1="985" y1="494" x2="1003" y2="494" stroke="#dc2626" stroke-width="4"/>
+<text x="1011.0" y="498.0" class="li" text-anchor="start" >VCC → 3V  (not VU/VIN)</text>
+<line x1="985" y1="515" x2="1003" y2="515" stroke="#111827" stroke-width="4"/>
+<text x="1011.0" y="519.0" class="li" text-anchor="start" >GND → G</text>
+<text x="742.0" y="415.0" class="lim" text-anchor="middle" >Header order varies by module:</text>
+<text x="742.0" y="431.0" class="lim" text-anchor="middle" >match the printed labels, not the position</text>
+<text x="40.0" y="632.0" class="sect" text-anchor="start" >Wire colours</text>
+<line x1="40" y1="658" x2="70" y2="658" stroke="#d97706" stroke-width="4"/>
+<text x="80.0" y="662.0" class="li" text-anchor="start" >Data, controller → ESP</text>
+<line x1="40" y1="682" x2="70" y2="682" stroke="#2563eb" stroke-width="4"/>
+<text x="80.0" y="686.0" class="li" text-anchor="start" >Data, ESP → controller</text>
+<line x1="40" y1="706" x2="70" y2="706" stroke="#111827" stroke-width="4"/>
+<text x="80.0" y="710.0" class="li" text-anchor="start" >Ground (common)</text>
+<line x1="40" y1="730" x2="70" y2="730" stroke="#dc2626" stroke-width="4"/>
+<text x="80.0" y="734.0" class="li" text-anchor="start" >3.3 V power</text>
+<text x="40.0" y="766.0" class="lim" text-anchor="start" >Diagram colours show function: real cable colours vary,</text>
+<text x="40.0" y="782.0" class="lim" text-anchor="start" >so identify every wire with a multimeter first.</text>
+<text x="40.0" y="806.0" class="lim" text-anchor="start" >No data? Swap DB9 terminals 2 ↔ 3, then D1 ↔ D2.</text>
+<line x1="40" y1="845" x2="1160" y2="845" stroke="#e5e7eb" stroke-width="2"/>
+<text x="40.0" y="878.0" class="sect" text-anchor="start" >Hardware</text>
+<text x="40.0" y="904.0" class="li" text-anchor="start" >☐ ESP8266: NodeMCU V3 (CH340)</text>
+<text x="58.0" y="920.0" class="lim" text-anchor="start" >v2 or D1 mini also work</text>
+<text x="40.0" y="942.0" class="li" text-anchor="start" >☐ MAX3232 RS232↔TTL module, DB9 female</text>
+<text x="40.0" y="964.0" class="li" text-anchor="start" >☐ DB9 male breakout, screw terminals</text>
+<text x="40.0" y="986.0" class="li" text-anchor="start" >☐ RJ12 6P6C cable, all 6 wires</text>
+<text x="58.0" y="1002.0" class="lim" text-anchor="start" >not a landline cord (6P2C / 6P4C)</text>
+<text x="40.0" y="1024.0" class="li" text-anchor="start" >☐ 4 female–female Dupont wires</text>
+<text x="40.0" y="1046.0" class="li" text-anchor="start" >☐ Micro-USB data cable (not charge-only)</text>
+<text x="40.0" y="1068.0" class="li" text-anchor="start" >☐ 5 V USB adapter (permanent install)</text>
+<text x="430.0" y="878.0" class="sect" text-anchor="start" >Tools</text>
+<text x="430.0" y="904.0" class="li" text-anchor="start" >☐ Multimeter, DC volts (required)</text>
+<text x="430.0" y="926.0" class="li" text-anchor="start" >☐ Wire stripper / flush cutters</text>
+<text x="430.0" y="948.0" class="li" text-anchor="start" >☐ Small flat screwdriver (terminals)</text>
+<text x="430.0" y="970.0" class="li" text-anchor="start" >☐ Electrical tape or heat-shrink</text>
+<text x="448.0" y="986.0" class="lim" text-anchor="start" >for the pin 4 / 5 / 6 wires</text>
+<text x="430.0" y="1008.0" class="li" text-anchor="start" >☐ RJ12 crimp tool + 6P6C plugs</text>
+<text x="448.0" y="1024.0" class="lim" text-anchor="start" >only if making your own cable</text>
+<text x="430.0" y="1046.0" class="li" text-anchor="start" >☐ Mac with ESPHome</text>
+<text x="448.0" y="1062.0" class="lim" text-anchor="start" >pip3 install esphome</text>
+<text x="820.0" y="878.0" class="sect" text-anchor="start" >Before you power up</text>
+<text x="820.0" y="904.0" class="li" text-anchor="start" >1. Controller on, probe RJ12 wires vs GND:</text>
+<text x="838.0" y="920.0" class="lim" text-anchor="start" >TX (pin 1) idles −5 to −9 V; 5 / 6 read + V</text>
+<text x="820.0" y="942.0" class="li" text-anchor="start" >2. ESP on USB, module wired, DB9 empty:</text>
+<text x="838.0" y="958.0" class="lim" text-anchor="start" >the DB9 pin at −5 to −6 V vs pin 5 = RS232 out</text>
+<text x="820.0" y="980.0" class="li" text-anchor="start" >3. RS232 out → RJ12 pin 2, in → pin 1</text>
+<text x="820.0" y="1002.0" class="li" text-anchor="start" >4. VCC on 3V, never VU / VIN (5 V)</text>
+<text x="820.0" y="1024.0" class="li" text-anchor="start" >5. Grounds joined; nothing RS232 on the ESP</text>
+</svg>

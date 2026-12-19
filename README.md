@@ -26,13 +26,34 @@ then check each reading against the controller's own screen (see
 
 ## Hardware
 
+![Wiring diagram, parts drawn to scale: SRNE ML2440 RJ12 cable to DB9 male breakout, plugged into a DB9 MAX3232 module, Dupont wires to NodeMCU V3 pins D1, D2, 3V and G; with parts, tools and pre-power checklist](docs/wiring-diagram.svg)
+
 | Item | Notes |
 |---|---|
-| ESP8266 board | NodeMCU v2 or Wemos D1 mini (default config targets `nodemcuv2`) |
+| ESP8266 board | NodeMCU V3 (LoLin, CH340 USB chip), as drawn. NodeMCU v2 or Wemos D1 mini also work. The config's `nodemcuv2` board setting suits both NodeMCU versions. |
 | SRNE ML2440 | **RS232** comms port, RJ12 (6P6C) jack |
-| RS232 converter | **MAX3232** "RS232 to TTL" module, the small kind with a 4-pin TTL header (VCC, GND, TXD, RXD) |
-| Cable | **RJ12 6P6C** (all 6 wires), or an RJ12 breakout board with screw terminals |
-| Jumper wires | Dupont wires between the MAX3232 and the ESP |
+| RS232 converter | **MAX3232** "RS232 to TTL" module with a **DB9 female** socket and a 4-pin TTL header (VCC, GND, TXD, RXD) |
+| DB9 male breakout | Screw-terminal adapter that plugs into the MAX3232's DB9 socket, so the RJ12 wires need no soldering |
+| Cable | **RJ12 6P6C** (all 6 wires), not a landline cord |
+| Jumper wires | 4 female-to-female Dupont wires (MAX3232 header to ESP) |
+| USB cable | Micro-USB **data** cable (charge-only cables won't flash) |
+| Power supply | 5 V USB adapter for a permanent install |
+| Enclosure | Optional |
+
+The diagram draws every part to scale (6 px = 1 mm). Module layouts differ
+between sellers, so always go by the labels printed on your boards, not by
+where a pin sits in the picture.
+
+### Tools
+
+| Tool | Needed for |
+|---|---|
+| **Multimeter** (DC volts) | **Required.** Identifying the RJ12 wires before connecting anything |
+| Wire stripper / flush cutters | Preparing the cable ends |
+| Small flat screwdriver | Screw terminals on the DB9 breakout |
+| Heat-shrink or electrical tape | Insulating the unused wires (pin 4, and the power pins 5/6) |
+| RJ12 crimp tool + 6P6C plugs | Only if you make your own cable |
+| Mac with ESPHome | Flashing (see [Flashing](#flashing-from-macos)) |
 
 ### The SRNE comms port (RS232)
 
@@ -65,17 +86,40 @@ measure each wire against GND (pin 3):
 
 ### Wiring (software UART, default)
 
-```
-SRNE RJ12             MAX3232 module              ESP8266 (NodeMCU/D1 mini)
-pin 1 (TX)  ──────►  RS232 RX in │ TTL RXD out ──► D1 / GPIO5 (ESP RX)
-pin 2 (RX)  ◄──────  RS232 TX out│ TTL TXD in  ◄── D2 / GPIO4 (ESP TX)
-pin 3 (GND) ───────  GND ────────┴────────────────  GND
-                     VCC ◄────────────────────────  3V3
-```
+See the [wiring diagram](docs/wiring-diagram.svg) above. Wire by wire:
 
-Power the MAX3232 from the ESP's **3.3 V** pin, not 5 V, so its TTL outputs stay
-at 3.3 V (safe for the ESP). The ESP itself stays on USB power. Module pin labels
-vary; if no data arrives, swap the two TTL wires at the ESP.
+| From | To | Signal |
+|---|---|---|
+| RJ12 pin 1 (TX) | DB9 breakout terminal **3** (MAX3232 RS232 in) | Data, controller → ESP |
+| RJ12 pin 2 (RX) | DB9 breakout terminal **2** (MAX3232 RS232 out) | Data, ESP → controller |
+| RJ12 pin 3 (GND) | DB9 breakout terminal **5** | Ground |
+| RJ12 pin 4 (GND) | nothing | Spare ground: tape it |
+| RJ12 pins 5, 6 | nothing | Power +: tape, **never connect** |
+| DB9 breakout | MAX3232 DB9 socket | Plugs straight in |
+| MAX3232 **TXD** | ESP **D1 / GPIO5** (RX) | Data, controller → ESP |
+| MAX3232 **RXD** | ESP **D2 / GPIO4** (TX) | Data, ESP → controller |
+| MAX3232 GND | ESP **G** | Ground |
+| MAX3232 VCC | ESP **3V** | Power (3.3 V, **not** VU/VIN, which are 5 V) |
+
+On these modules the TTL labels name the module's own pins: **TXD** is the
+module's output, so it goes to the ESP's RX. On a NodeMCU, D1, D2, 3V and G sit
+next to each other on the same header row (the top row in the diagram).
+
+#### Check DB9 pins 2 and 3 before connecting the controller
+
+Most DB9 MAX3232 modules transmit on pin 2 and receive on pin 3, but not all.
+Measure it once:
+
+1. Wire the MAX3232 to the ESP (4 Dupont wires) and plug the ESP into USB.
+2. Leave the DB9 empty. Set the multimeter to DC volts, black probe on DB9
+   **pin 5**.
+3. The pin that reads about **−5 to −6 V** is the module's **RS232 out**: it
+   goes to RJ12 pin 2. The pin reading about **0 V** is **RS232 in**: it goes
+   to RJ12 pin 1.
+
+Power the MAX3232 from the ESP's **3V** pin, not 5 V, so its TTL outputs stay
+at 3.3 V (safe for the ESP). The ESP itself stays on USB power. If no data
+arrives, swap DB9 terminals 2 and 3, then try swapping the D1/D2 wires.
 
 The config uses a **software UART** on D1/D2 so the hardware UART stays free for
 USB logging and flashing. 9600 baud is well within software-serial limits.
@@ -144,6 +188,8 @@ Then tune the values most likely to be wrong:
 | `srne-ml2440.yaml` | ESPHome config (sensors, Modbus, web UI) |
 | `secrets.yaml.example` | Template for WiFi credentials (copy to `secrets.yaml`) |
 | `docs/register-map.md` | SRNE ML2440 / Renogy Rover Modbus register reference |
+| `docs/wiring-diagram.svg` | Wiring diagram with parts, tools and pre-power checklist |
+| `docs/tools/gen_wiring_diagram.py` | Regenerates the wiring diagram (`python3 docs/tools/gen_wiring_diagram.py`) |
 
 ## Known limitations
 
